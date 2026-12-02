@@ -1,0 +1,61 @@
+meta {
+  name: EquiposController_create
+  type: http
+  seq: 1
+  tags: [
+    Equipos
+  ]
+}
+
+post {
+  url: {{baseUrl}}/equipos
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "codigo": "EQ-001",
+    "nombre": "Aire acondicionado",
+    "marca": {},
+    "ubicacion": {},
+    "categoriaId": 1
+  }
+}
+
+settings {
+  forwardAuthorizationHeader: false
+}
+
+example {
+  name: 201 Response
+
+  request: {
+    url: {{baseUrl}}/equipos
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "codigo": "EQ-001",
+        "nombre": "Aire acondicionado",
+        "marca": {},
+        "ubicacion": {},
+        "categoriaId": 1
+      }
+    }
+  }
+
+  response: {
+    status: {
+      code: 201
+      text: Created
+    }
+
+    body: {
+      type: text
+      content: '''
+
+      '''
+    }
+  }
+}

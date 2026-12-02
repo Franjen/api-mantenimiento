@@ -1,0 +1,49 @@
+meta {
+  name: EquiposController_findOne
+  type: http
+  seq: 3
+  tags: [
+    Equipos
+  ]
+}
+
+get {
+  url: {{baseUrl}}/equipos/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id:
+}
+
+settings {
+  forwardAuthorizationHeader: false
+}
+
+example {
+  name: 200 Response
+
+  request: {
+    url: {{baseUrl}}/equipos/:id
+    method: GET
+    mode: none
+    params:path: {
+      id:
+    }
+  }
+
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: text
+      content: '''
+
+      '''
+    }
+  }
+}

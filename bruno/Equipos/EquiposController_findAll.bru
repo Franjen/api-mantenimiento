@@ -1,0 +1,60 @@
+meta {
+  name: EquiposController_findAll
+  type: http
+  seq: 2
+  tags: [
+    Equipos
+  ]
+}
+
+get {
+  url: {{baseUrl}}/equipos
+  body: none
+  auth: inherit
+}
+
+params:query {
+  page: 1
+  limit: 10
+  @description('Busca por nombre o código')
+  ~search:
+  ~categoriaId: 1
+  ~estado: OPERATIVO
+  ~estado: EN_MANTENIMIENTO
+}
+
+settings {
+  forwardAuthorizationHeader: false
+}
+
+example {
+  name: 200 Response
+
+  request: {
+    url: {{baseUrl}}/equipos
+    method: GET
+    mode: none
+    params:query: {
+      page: 1
+      limit: 10
+      ~search:
+      ~categoriaId: 1
+      ~estado: OPERATIVO
+      ~estado: EN_MANTENIMIENTO
+    }
+  }
+
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: text
+      content: '''
+
+      '''
+    }
+  }
+}
