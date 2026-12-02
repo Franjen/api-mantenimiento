@@ -1,0 +1,49 @@
+meta {
+  name: EquiposController_remove
+  type: http
+  seq: 5
+  tags: [
+    Equipos
+  ]
+}
+
+delete {
+  url: {{baseUrl}}/equipos/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id:
+}
+
+settings {
+  forwardAuthorizationHeader: false
+}
+
+example {
+  name: 200 Response
+
+  request: {
+    url: {{baseUrl}}/equipos/:id
+    method: DELETE
+    mode: none
+    params:path: {
+      id:
+    }
+  }
+
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: text
+      content: '''
+
+      '''
+    }
+  }
+}

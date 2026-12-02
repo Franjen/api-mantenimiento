@@ -1,0 +1,69 @@
+meta {
+  name: EquiposController_update
+  type: http
+  seq: 4
+  tags: [
+    Equipos
+  ]
+}
+
+patch {
+  url: {{baseUrl}}/equipos/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id:
+}
+
+body:json {
+  {
+    "codigo": "EQ-001",
+    "nombre": "Aire acondicionado",
+    "marca": {},
+    "ubicacion": {},
+    "categoriaId": 1
+  }
+}
+
+settings {
+  forwardAuthorizationHeader: false
+}
+
+example {
+  name: 200 Response
+
+  request: {
+    url: {{baseUrl}}/equipos/:id
+    method: PATCH
+    mode: json
+    params:path: {
+      id:
+    }
+
+    body:json: {
+      {
+        "codigo": "EQ-001",
+        "nombre": "Aire acondicionado",
+        "marca": {},
+        "ubicacion": {},
+        "categoriaId": 1
+      }
+    }
+  }
+
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: text
+      content: '''
+
+      '''
+    }
+  }
+}
